@@ -14,3 +14,4 @@ keep or cancel the subscription.
 - Spending Analytics — Lily Elawadey. Users can compare subscription costs and see which services cost the most.
 - Unused Subscription Alerts — Adham Akef. Users are reminded to review subscriptions they rarely use.
 - Shared Subscriptions — Ahmed Mostafa. Users can track shared subscriptions and split costs with friends or family.
+- monthly subscription budget - Karim Hany. users can keep track of a budget specified for their monthly subscriptions
