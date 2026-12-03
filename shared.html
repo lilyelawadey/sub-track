@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ahmed Mostafa, 19001415">
+  <title>Shared plans | SubTrack</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="shared-plans.js" defer></script>
+
+  <style>
+    /* Shared plans | Ahmed Mostafa */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #192e2b;
+    }
+
+    .shared-page {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 390px;
+      min-height: 848px;
+      margin: 0 auto;
+      padding: 69px 24px 69px;
+      background: white;
+    }
+
+    .shared-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #bcbcbc;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .shared-logo {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      width: 29px;
+      height: 29px;
+      margin-left: -5px;
+      padding-bottom: 4px;
+      border-radius: 8px;
+      background: #5234a1;
+    }
+
+    .shared-logo i {
+      width: 4px;
+      border-radius: 4px;
+      background: #caf89a;
+    }
+
+    .shared-logo i:nth-child(1) { height: 8px; }
+    .shared-logo i:nth-child(2) { height: 12px; }
+    .shared-logo i:nth-child(3) { height: 16px; }
+
+    .shared-back {
+      display: inline-block;
+      margin: 12px 0 2px;
+      color: #904176;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .shared-page h1 {
+      margin: 0 0 13px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .shared-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 134px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: #904176;
+      color: white;
+    }
+
+    .shared-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: 5px;
+      width: 31%;
+      aspect-ratio: 1;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle closest-side,
+        #904176 0% 30%,
+        #e69fcb 31% 53%,
+        #f8dff4 54% 76%,
+        #e69fcb 77% 100%
+      );
+    }
+
+    .shared-card p {
+      margin: 0;
+    }
+
+    .plan-label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .shared-card .plan-total {
+      margin: 2px 0 11px;
+      font-size: 39px;
+      line-height: 1.15;
+      font-weight: bold;
+    }
+
+    .plan-note {
+      font-size: 12px;
+    }
+
+    .shared-members {
+      display: grid;
+      gap: 9px;
+      margin: 34px 7px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .shared-member {
+      display: grid;
+      grid-template-columns: 27px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .member-initial {
+      display: grid;
+      place-items: center;
+      height: 27px;
+      border-radius: 8px;
+      color: #141014;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .member-info strong,
+    .member-info small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .member-info strong {
+      color: #181418;
+      font-size: 12px;
+    }
+
+    .member-info small {
+      color: #655e70;
+      font-size: 11px;
+    }
+
+    .member-share {
+      margin-right: 30px;
+      color: #904176;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .shared-add,
+    .shared-form {
+      width: 81%;
+      margin: 46px auto 0;
+    }
+
+    .shared-page button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .shared-add {
+      display: block;
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: #f8dff4;
+      color: #181418;
+    }
+
+    .shared-add:hover {
+      background: #f1cce9;
+    }
+
+    .shared-form {
+      display: grid;
+      gap: 8px;
+    }
+
+    .shared-page [hidden] {
+      display: none;
+    }
+
+    .shared-form label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .shared-form input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .shared-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .shared-actions button {
+      flex: 1;
+      padding: 9px;
+      border: 0;
+      border-radius: 7px;
+    }
+
+    .shared-save {
+      background: #904176;
+      color: white;
+    }
+
+    .shared-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2px;
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid #e5e3e9;
+    }
+
+    .shared-page main {
+      padding-bottom: 32px;
+    }
+
+    .shared-nav a {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 12px;
+      color: #655e70;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .shared-nav .overview-tab {
+      background: #e5dafb;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shared-page">
+    <header class="shared-brand">
+      <span class="shared-logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>SubTrack</span>
+    </header>
+
+    <main>
+      <a class="shared-back" href="overview.html">‹ Overview</a>
+      <h1>Shared plans</h1>
+
+      <section class="shared-card" aria-label="Netflix shared plan">
+        <p class="plan-label">Netflix · shared monthly bill</p>
+        <p class="plan-total">EGP 200</p>
+        <p class="plan-note">
+          <span id="member-count">2 members</span> · next payment 30 Nov
+        </p>
+      </section>
+
+      <ul class="shared-members" id="member-list" aria-label="Plan members">
+  <li class="shared-member">
+    <span class="member-initial" style="background: #ff315b;">L</span>
+    <div class="member-info">
+      <strong>Lily</strong>
+      <small>Paid</small>
+    </div>
+    <span class="member-share">EGP 50</span>
+  </li>
+
+  <li class="shared-member">
+    <span class="member-initial" style="background: #bc4966;">D</span>
+    <div class="member-info">
+      <strong>Dania</strong>
+      <small>Pending</small>
+    </div>
+    <span class="member-share">EGP 50</span>
+  </li>
+
+  <li class="shared-member">
+    <span class="member-initial" style="background: #ef79bb;">M</span>
+    <div class="member-info">
+      <strong>Maryam</strong>
+      <small>Pending</small>
+    </div>
+    <span class="member-share">EGP 50</span>
+  </li>
+</ul>
+
+      <button class="shared-add" id="add-member" type="button">
+        Add member
+      </button>
+
+      <form class="shared-form" id="member-form" hidden>
+        <label for="member-name">Member name</label>
+        <input id="member-name" type="text" maxlength="40" required>
+
+        <div class="shared-actions">
+          <button type="submit" class="shared-save">Save member</button>
+          <button type="button" id="cancel-member">Cancel</button>
+        </div>
+      </form>
+    </main>
+
+    <nav class="shared-nav" aria-label="Main navigation">
+      <a class="overview-tab" href="overview.html">Overview</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="budget.html">Budget</a>
+    </nav>
+  </div>
+</body>
+</html>
