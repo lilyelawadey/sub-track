@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="css/style.css">
 let spent = 350;
 
 function saveBudget() {

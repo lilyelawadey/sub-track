@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly budget | SubTrack</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="budget.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #192e2b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .budget-page {
+      width: 100%;
+      max-width: 390px;
+      min-height: 848px;
+      margin: 0 auto;
+      padding: 69px 24px 70px;
+      background: white;
+    }
+
+    .budget-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #bcbcbc;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .budget-logo {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      width: 29px;
+      height: 29px;
+      margin-left: -8px;
+      padding-bottom: 4px;
+      border-radius: 8px;
+      background: #5234a1;
+    }
+
+    .budget-logo i {
+      width: 4px;
+      border-radius: 4px;
+      background: #caf89a;
+    }
+
+    .budget-logo i:nth-child(1) { height: 8px; }
+    .budget-logo i:nth-child(2) { height: 12px; }
+    .budget-logo i:nth-child(3) { height: 16px; }
+
+    .budget-back {
+      display: inline-block;
+      margin: 7px 0 6px;
+      color: #16627b;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .budget-page h1 {
+      margin: 0 0 10px 3px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .budget-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 134px;
+      margin-left: 2px;
+      padding: 21px 18px;
+      border-radius: 8px;
+      background: #16627b;
+      color: white;
+    }
+
+    .budget-card::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 4%;
+      width: 28%;
+      aspect-ratio: 1;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle closest-side,
+        #16627b 0% 30%,
+        #79cce5 31% 53%,
+        #daf2fa 54% 76%,
+        #79cce5 77% 100%
+      );
+    }
+
+    .budget-card p {
+      position: relative;
+      margin: 0;
+    }
+
+    .budget-card-label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .budget-card .budget-total {
+      margin: 2px 0 10px;
+      font-size: 39px;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    .budget-note {
+      font-size: 12px;
+    }
+
+    .budget-usage {
+      margin: 18px 10px 0 13px;
+    }
+
+    .budget-usage h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .budget-track {
+      height: 10px;
+      margin-top: 19px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #dadada;
+    }
+
+    #progress {
+      display: block;
+      width: 70%;
+      height: 100%;
+      border-radius: inherit;
+      background: #16627b;
+    }
+
+    .budget-form {
+      margin: 43px 10px 0 14px;
+    }
+
+    .budget-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #budgetInput {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #192e2b;
+      font: inherit;
+      line-height: 22px;
+    }
+
+    .budget-save {
+      display: block;
+      width: 93%;
+      min-height: 45px;
+      margin: 120px auto 0;
+      border: 0;
+      border-radius: 8px;
+      background: #16627b;
+      color: white;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .budget-save:hover {
+      background: #10536a;
+    }
+
+    .budget-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 76px;
+      padding-top: 15px;
+      border-top: 1px solid #e5e3e9;
+    }
+
+    .budget-nav a {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 12px;
+      color: #655e70;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .budget-nav a[aria-current="page"] {
+      background: #e5dafa;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="budget-page">
+    <header class="budget-brand">
+      <span class="budget-logo" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span>SubTrack</span>
+    </header>
+
+    <main>
+      <a class="budget-back" href="overview.html">‹ Overview</a>
+      <h1>Monthly budget</h1>
+
+      <section class="budget-card" aria-label="Budget summary">
+        <p class="budget-card-label">Remaining this month</p>
+
+        <p class="budget-total">
+          EGP <span id="remaining">150</span>
+        </p>
+
+        <p class="budget-note">
+          EGP <span id="spent">350</span> spent of EGP
+          <span id="limitText">500</span>
+        </p>
+      </section>
+
+      <section class="budget-usage" aria-label="Budget usage">
+        <h2>Budget used <span id="percent">70%</span></h2>
+
+        <div class="budget-track" aria-hidden="true">
+          <span id="progress"></span>
+        </div>
+      </section>
+
+      <form class="budget-form" onsubmit="event.preventDefault(); saveBudget();">
+        <label for="budgetInput">Monthly limit (EGP)</label>
+        <input id="budgetInput" type="number" value="500" min="1" step="1" required>
+
+        <button class="budget-save" type="submit">save budget</button>
+      </form>
+    </main>
+
+    <nav class="budget-nav" aria-label="Main navigation">
+      <a href="overview.html">Overview</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="budget.html" aria-current="page">Budget</a>
+    </nav>
+  </div>
+</body>
+</html>
