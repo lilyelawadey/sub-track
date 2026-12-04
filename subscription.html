@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SubTrack - Add Subscription</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 36px 12px 25px;
+        }
+
+        .page-title {
+            width: 238px;
+            color: #bdbdbd;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        /* iPhone frame */
+        .iphone-frame {
+            width: 238px;
+            padding: 7px;
+            background: #292929;
+            border: 2px solid #444;
+            border-radius: 34px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Phone screen */
+        .iphone-screen {
+            width: 100%;
+            min-height: 462px;
+            background: #ffffff;
+            border-radius: 26px;
+            overflow: hidden;
+            padding: 12px 17px 28px;
+            position: relative;
+        }
+
+        /* Status bar */
+        .phone-status {
+            height: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            font-weight: 600;
+            color: #222;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .phone-notch {
+            position: absolute;
+            width: 65px;
+            height: 15px;
+            background: #171717;
+            border-radius: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .battery {
+            font-size: 10px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #dedede;
+        }
+
+        .logo {
+            width: 16px;
+            height: 16px;
+            background: #6236b5;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .logo span {
+            width: 2px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .logo span:nth-child(1) {
+            height: 5px;
+        }
+
+        .logo span:nth-child(2) {
+            height: 9px;
+        }
+
+        .logo span:nth-child(3) {
+            height: 7px;
+        }
+
+        .brand {
+            font-size: 9px;
+            font-weight: 700;
+            color: #172d2d;
+        }
+
+        /* Back link */
+        .back-link {
+            display: block;
+            color: #a13d25;
+            text-decoration: none;
+            font-size: 8px;
+            font-weight: 600;
+            margin-top: 8px;
+            margin-bottom: 18px;
+        }
+
+        /* Form */
+        .subscription-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 8px;
+            font-weight: 700;
+            color: #171717;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 26px;
+            border: 1px solid #dedede;
+            border-radius: 6px;
+            padding: 0 8px;
+            background: #fff;
+            font-family: 'Roboto', sans-serif;
+            font-size: 8px;
+            color: #222;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #a13d25;
+        }
+
+        /* Billing cycle */
+        .billing-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #263b38;
+            margin-bottom: 7px;
+        }
+
+        .billing-options {
+            width: 100%;
+            height: 24px;
+            background: #ffe1d2;
+            border-radius: 6px;
+            padding: 3px;
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .billing-options label {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #604b57;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .billing-options input {
+            display: none;
+        }
+
+        .billing-options input:checked + span {
+            background: #a13d25;
+            color: white;
+            border-radius: 5px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Add subscription button */
+        .save-button {
+            width: 100%;
+            height: 26px;
+            background: #a13d25;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eeeeee;
+            margin-top: 40px;
+            padding-top: 9px;
+        }
+
+        .bottom-nav a {
+            text-decoration: none;
+            color: #393044;
+            font-size: 6.5px;
+            padding: 8px 6px;
+            border-radius: 7px;
+        }
+
+        .bottom-nav a.active {
+            background: #e7d8ff;
+        }
+
+        /* Home indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 65px;
+            height: 4px;
+            border-radius: 5px;
+            background: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p class="page-title">adding subscription dania elgamal</p>
+
+    <div class="iphone-frame">
+
+        <div class="iphone-screen">
+
+            <!-- iPhone status bar -->
+            <div class="phone-status">
+                <span>9:41</span>
+                <span class="phone-notch"></span>
+                <span class="battery">▰</span>
+            </div>
+
+            <!-- SubTrack header -->
+            <header class="header">
+
+                <div class="logo">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <span class="brand">SubTrack</span>
+
+            </header>
+
+            <!-- Back link -->
+            <a href="overview.html" class="back-link">
+                ‹ Overview
+            </a>
+
+            <!-- Subscription form -->
+            <main>
+
+                <form class="subscription-form" id="subscription-form">
+
+                    <div class="form-group">
+                        <label for="service-name">Service name</label>
+
+                        <input
+                            type="text"
+                            id="service-name"
+                            placeholder="Netflix"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (EGP)</label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            placeholder="200"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="billing-date">Next billing date</label>
+
+                        <input
+                            type="date"
+                            id="billing-date"
+                            required
+                        >
+                    </div>
+
+                    <p class="billing-label">Billing cycle</p>
+
+                    <div class="billing-options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="billing-cycle"
+                                value="Monthly"
+                                checked
+                            >
+                            <span>Monthly</span>
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="billing-cycle"
+                                value="Yearly"
+                            >
+                            <span>Yearly</span>
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="save-button">
+                        Add subscription
+                    </button>
+
+                </form>
+
+            </main>
+
+            <!-- Bottom navigation -->
+            <nav class="bottom-nav">
+
+                <a href="overview.html" class="active">Overview</a>
+
+                <a href="calendar.html">Calendar</a>
+
+                <a href="analytics.html">Analytics</a>
+
+                <a href="budget.html">Budget</a>
+
+            </nav>
+
+            <!-- iPhone home indicator -->
+            <div class="home-indicator"></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
