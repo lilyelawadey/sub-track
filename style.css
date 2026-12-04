@@ -1,0 +1,662 @@
+/* SubTrack | Lily Elawadey | 19002991 */
+
+:root {
+  --text: #192e2b;
+  --muted: #655e70;
+  --line: #e5e3e9;
+  --accent: #5234a0;
+  --tint: #e6dcfc;
+  --ring: #ae8aff;
+  --ring-light: #e6dafa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #7045c3;
+  outline-offset: 3px;
+}
+
+/* Feature colors. Use these classes on a tile or on a feature page. */
+
+.add {
+  --accent: #983a24;
+  --tint: #fce2d2;
+}
+
+.reminders {
+  --accent: #904669;
+  --tint: #f9e2ee;
+}
+
+.spending {
+  --accent: #004326;
+  --tint: #cff5e9;
+  --ring: #60d6b2;
+  --ring-light: #caf6e9;
+}
+
+.calendar {
+  --accent: #2d4d99;
+  --tint: #dfe8fc;
+}
+
+.analytics {
+  --accent: #50389f;
+  --tint: #e6ddfc;
+}
+
+.alerts {
+  --accent: #854114;
+  --tint: #ffe4b9;
+  --ring: #f5b254;
+  --ring-light: #ffe3b9;
+}
+
+.shared {
+  --accent: #904176;
+  --tint: #f8dff4;
+  --ring: #e69fcb;
+  --ring-light: #f8dff4;
+}
+
+.budget {
+  --accent: #16627b;
+  --tint: #d7f2f8;
+  --ring: #7bcce4;
+  --ring-light: #daf1f8;
+}
+
+/* White mobile screen and SubTrack logo */
+
+.screen {
+  width: 100%;
+  max-width: 390px;
+  min-height: 848px;
+  margin: 0 auto;
+  padding: 30px 35px 44px 24px;
+  background: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 29px;
+  height: 29px;
+  padding-bottom: 5px;
+  border-radius: 8px;
+  background: #5234a1;
+}
+
+.logo i {
+  width: 4px;
+  height: 8px;
+  border-radius: 5px;
+  background: #caf89a;
+}
+
+.logo i:nth-child(2) {
+  height: 12px;
+}
+
+.logo i:nth-child(3) {
+  height: 16px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.16;
+}
+
+h2 {
+  margin: 22px 0 12px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+/* Spending card and decorative rings */
+
+.summary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 17px 19px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: white;
+}
+
+.summary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 4%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--accent) 0% 30%,
+    var(--ring) 31% 53%,
+    var(--ring-light) 54% 76%,
+    var(--ring) 77% 100%
+  );
+}
+
+.summary-label,
+.summary-total,
+.summary-note {
+  display: block;
+}
+
+.summary-label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.summary-total {
+  margin: 8px 0;
+  font-size: 39px;
+  line-height: 1.14;
+}
+
+.summary-note {
+  font-size: 12px;
+}
+
+/* Overview */
+
+.overview main {
+  padding-top: 40px;
+}
+
+.overview .summary::before,
+.alerts .summary::before {
+  top: 6%;
+  right: -21%;
+  width: 44%;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 59px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tile svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile:hover,
+.tabs a:hover,
+.button:hover {
+  filter: brightness(0.95);
+}
+
+/* Bottom navigation */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 46px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tabs a[aria-current="page"] {
+  background: #e5dafb;
+  color: #51339f;
+}
+
+/* Spending analytics */
+
+.screen.analytics {
+  padding: 56px 20px 50px 26px;
+}
+
+.analytics .brand {
+  gap: 16px;
+  padding-bottom: 17px;
+}
+
+.back {
+  display: inline-block;
+  margin: 10px 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.analytics h1 {
+  margin-bottom: 23px;
+}
+
+.analytics .summary,
+.breakdown {
+  margin-inline: 7px;
+}
+
+.analytics .summary {
+  padding: 17px 18px 16px;
+  border-radius: 15px;
+}
+
+.analytics .summary-total {
+  margin: 0 0 11px;
+}
+
+.breakdown h2 {
+  margin: 27px 0 25px;
+}
+
+.share-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-list li {
+  margin-bottom: 20px;
+}
+
+.share-list summary {
+  display: block;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+.share-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.track {
+  display: block;
+  height: 13px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dadada;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.share-detail {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.note {
+  margin: 47px 0 23px;
+  text-align: center;
+  font-size: 9px;
+}
+
+.analytics .tabs {
+  margin-top: 0;
+}
+
+.analytics .tabs a[aria-current="page"] {
+  background: #dfe8fc;
+  color: var(--muted);
+}
+
+/* Shared controls for the other feature screens */
+
+.field {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background: white;
+}
+
+.button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: var(--tint);
+  color: var(--text);
+}
+
+.segments {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.segments button {
+  flex: 1;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.segments button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.service-row,
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.service-row small,
+.member-row small {
+  display: block;
+  color: var(--muted);
+}
+
+.amount {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tint);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px 3px;
+  text-align: center;
+}
+
+.calendar-grid button {
+  padding: 7px 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.calendar-grid .due {
+  background: var(--tint);
+}
+
+.calendar-grid button[aria-selected="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.reminder-switch {
+  appearance: none;
+  position: relative;
+  width: 43px;
+  height: 24px;
+  border-radius: 20px;
+  background: #ccc;
+  cursor: pointer;
+}
+
+.reminder-switch:checked {
+  background: var(--accent);
+}
+
+.reminder-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+
+.reminder-switch:checked::after {
+  left: 22px;
+}
+
+@media (max-width: 360px) {
+  .screen,
+  .screen.analytics {
+    padding-inline: 16px;
+  }
+
+  .tile {
+    padding-inline: 8px;
+  }
+
+  .analytics .summary::before {
+    right: 2%;
+    width: 26%;
+  }
+}
+/* Monthly budget page */
+
+.screen.budget {
+  padding: 69px 24px 70px;
+}
+
+.budget .brand {
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom-color: #bcbcbc;
+}
+
+.budget .logo {
+  margin-left: -8px;
+}
+
+.budget .back {
+  display: block;
+  width: fit-content;
+  margin: 7px 0 6px;
+}
+
+.budget h1 {
+  margin: 0 0 10px 3px;
+}
+
+.budget .summary {
+  min-height: 134px;
+  margin-inline: 2px 0;
+  padding: 21px 18px;
+  border-radius: 8px;
+}
+
+.budget .summary::before {
+  width: 28%;
+  right: 4%;
+}
+
+.budget .summary-total {
+  margin: 1px 0 10px;
+  font-size: 39px;
+}
+
+.budget .budget-usage {
+  margin: 18px 10px 0 13px;
+}
+
+.budget .budget-usage h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.budget .track {
+  height: 10px;
+  margin-top: 19px;
+}
+
+.budget .fill {
+  width: 70%;
+}
+
+.budget .budget-form {
+  margin: 43px 10px 0 14px;
+}
+
+.budget-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.budget-form input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.budget-form .button {
+  display: block;
+  width: 93%;
+  min-height: 45px;
+  margin: 120px auto 0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.budget .tabs {
+  margin-top: 76px;
+  padding-top: 15px;
+}
+
+.budget .tabs a[aria-current="page"] {
+  color: var(--muted);
+}
+.currency-card {
+    background: #f2edff;
+    color: #50369b;
+    padding: 16px;
+    border-radius: 16px;
+    margin: 16px 0;
+}
+
+.currency-card h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.currency-card h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.currency-card p {
+    font-size: 12px;
+    margin: 0;
+}
