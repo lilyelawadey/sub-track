@@ -1,5 +1,3 @@
-// Payment calendar | Ahmed Tamer | 19004412
-
 const year = 2026;
 const month = 10; // JavaScript counts January as 0, so November is 10.
 
@@ -123,3 +121,4 @@ function buildCalendar() {
 
 buildCalendar();
 showDay(30);
+//code by: ahmed tamer 19004412//
