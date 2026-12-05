@@ -1,5 +1,3 @@
-// Monthly spending | Nader Emad | 19002431
-
 const storageKey = "subtrack.subscriptions";
 const planList = document.getElementById("plan-list");
 const totalLabel = document.getElementById("spending-total");
@@ -128,3 +126,4 @@ window.addEventListener("storage", function (event) {
     showSpending();
   }
 });
+//code by: nader emad 19004231//
