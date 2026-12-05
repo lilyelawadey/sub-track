@@ -1,290 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Adham Akef, 19006661">
-  <title>Unused alerts | SubTrack</title>
-
+  <title>Unused Alerts | SubTrack</title>
   <link rel="stylesheet" href="style.css">
-  <script src="unused-alerts.js" defer></script>
+  <script src="unused.js" defer></script>
 
   <style>
     body {
       margin: 0;
-      background: #f5f5f5;
+      background: #f5f3f6;
+      font-family: Arial, sans-serif;
+      color: #192e2c;
     }
 
-    .alerts-page,
-    .alerts-page * {
-      box-sizing: border-box;
-    }
-
-    .alerts-page {
+    .unused-page {
       width: 100%;
-      max-width: 390px;
-      min-height: 848px;
-      margin: 0 auto;
-      padding: 56px 20px 70px 27px;
+      max-width: 400px;
+      min-height: 850px;
+      margin: auto;
+      padding: 55px 28px 40px;
+      background: white;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      background: white;
-      color: #192e2b;
-      font: 16px/1.3 Arial, Helvetica, sans-serif;
     }
 
-    .alerts-brand {
+    .unused-header {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #bcbcbc;
-      font-size: 17px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #bbb;
+      font-size: 20px;
       font-weight: bold;
     }
 
-    .alerts-logo {
+    .unused-logo {
+      width: 32px;
+      height: 32px;
+      background: #5132a2;
+      border-radius: 9px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 2px;
-      width: 29px;
-      height: 29px;
-      margin-left: -7px;
-      padding-bottom: 4px;
-      border-radius: 8px;
-      background: #5234a1;
+      gap: 3px;
+      padding-bottom: 5px;
+      box-sizing: border-box;
     }
 
-    .alerts-logo i {
+    .unused-logo i {
       width: 4px;
+      background: #d4f4a0;
       border-radius: 4px;
-      background: #caf89a;
     }
 
-    .alerts-logo i:nth-child(1) { height: 8px; }
-    .alerts-logo i:nth-child(2) { height: 12px; }
-    .alerts-logo i:nth-child(3) { height: 16px; }
+    .unused-logo i:nth-child(1) { height: 8px; }
+    .unused-logo i:nth-child(2) { height: 13px; }
+    .unused-logo i:nth-child(3) { height: 18px; }
 
-    .alerts-back {
-      display: inline-block;
-      margin: 20px 0 2px;
-      color: #854114;
-      font-size: 13px;
+    .unused-back {
+      color: #853e12;
+      font-size: 14px;
       font-weight: bold;
       text-decoration: none;
+      margin-top: 15px;
     }
 
-    .alerts-page h1 {
-      margin: 0 0 15px 3px;
+    .unused-page h1 {
       font-size: 30px;
-      line-height: 1.15;
+      margin: 5px 0 16px;
     }
 
-    .activity-card {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: 134px;
-      margin-left: 4px;
-      padding: 13px 10px;
-      border-radius: 8px;
-      background: #854114;
+    .unused-summary {
+      background: #853e12;
       color: white;
+      padding: 18px 12px;
+      min-height: 100px;
+      border-radius: 9px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .activity-card::before {
-      content: "";
+    .unused-summary-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .unused-summary span {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 20px;
+    }
+
+    .unused-summary strong {
+      display: block;
+      font-size: 34px;
+      margin: 6px 0;
+    }
+
+    .unused-summary p {
+      font-size: 12px;
+      margin-left: 20px;
+    }
+
+    .unused-circle {
       position: absolute;
-      z-index: -1;
-      top: -63px;
-      right: -65px;
-      width: 142px;
-      height: 142px;
+      right: -70px;
+      top: -70px;
+      width: 155px;
+      height: 155px;
       border-radius: 50%;
       background: radial-gradient(
-        circle closest-side,
-        #854114 0% 30%,
-        #f5af50 31% 53%,
-        #ffe3b9 54% 76%,
-        #f5af50 77% 100%
+        circle,
+        #853e12 0 25%,
+        #f6aa50 26% 44%,
+        #ffe1b4 45% 62%,
+        #f6aa50 63% 100%
       );
     }
 
-    .activity-label,
-    .activity-description {
-      margin: 0 0 0 31px;
+    .unused-page h2 {
+      font-size: 19px;
+      margin: 25px 0 18px;
     }
 
-    .activity-label {
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .activity-count {
-      margin: 1px 0 2px;
-      font-size: clamp(31px, 10vw, 39px);
-      line-height: 1.1;
-      font-weight: bold;
-    }
-
-    .activity-description {
-      font-size: 12px;
-    }
-
-    .review-section {
-      margin: 22px 4px 0;
-    }
-
-    .review-section h2 {
-      margin: 0 0 18px;
-      font-size: 17px;
-    }
-
-    .spotify-heading {
+    .unused-service {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-left: 15px;
+      padding-left: 15px;
     }
 
-    .spotify-heading h3 {
+    .unused-service h3 {
+      font-size: 23px;
       margin: 0;
-      font-size: 22px;
     }
 
-    .spotify-icon {
-      display: grid;
-      place-items: center;
-      width: 33px;
-      height: 33px;
-      border-radius: 50%;
+    .spotify-logo {
+      width: 35px;
+      height: 35px;
       background: #1ed760;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .review-section .last-used {
-      margin: 2px 0 4px;
+    .spotify-logo svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .unused-details {
       font-size: 14px;
+      margin: 8px 0;
     }
 
-    .review-section .annual-price {
-      margin: 0;
-      color: #655e70;
+    .unused-price {
       font-size: 14px;
+      color: #716979;
+      margin: 7px 0;
     }
 
-    .favourite-button {
+    .unused-favourite {
       display: block;
-      width: 81%;
-      min-height: 44px;
-      margin: 18px auto 0;
-      border: 0;
-      border-radius: 8px;
-      background: #ffe3b9;
-      color: #181410;
-      font: inherit;
-      font-size: 14px;
+      width: 85%;
+      margin: 20px auto 0;
+      background: #ffe1b4;
+      border: none;
+      border-radius: 9px;
+      padding: 15px 10px;
+      color: #111;
+      font-size: 15px;
       cursor: pointer;
     }
 
-    .favourite-button:hover {
-      background: #ffd69a;
+    .unused-favourite.selected {
+      background: #853e12;
+      color: white;
     }
 
-    .alerts-feedback {
-      margin: 68px 0 30px;
+    #unusedMessage {
+      color: #716979;
       text-align: center;
-      color: #655e70;
       font-size: 13px;
+      line-height: 1.6;
+      margin: 65px 0 25px;
     }
 
-    .alerts-nav {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2px;
+    .unused-nav {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ddd;
+      padding-top: 16px;
       margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid #e5e3e9;
+      gap: 3px;
     }
 
-    .alerts-nav a {
-      display: grid;
-      place-items: center;
-      min-height: 42px;
-      border-radius: 12px;
-      color: #655e70;
+    .unused-nav a {
+      text-decoration: none;
+      color: #60576c;
       font-size: 12px;
       font-weight: bold;
-      text-decoration: none;
+      padding: 15px 9px;
+      border-radius: 12px;
     }
 
-    .alerts-nav .overview-tab {
-      background: #e5dafb;
-    }
-
-    .alerts-page [hidden] {
-      display: none;
+    .unused-nav a.active {
+      background: #e5d7fa;
     }
   </style>
 </head>
 
 <body>
-  <div class="alerts-page">
-    <header class="alerts-brand">
-      <span class="alerts-logo" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="unused-page">
+
+    <header class="unused-header">
+      <span class="unused-logo">
+        <i></i><i></i><i></i>
+      </span>
       <span>SubTrack</span>
     </header>
 
-    <main>
-      <a class="alerts-back" href="overview.html">‹ Overview</a>
-      <h1>Unused alerts</h1>
+    <a href="overview.html" class="unused-back">
+      ‹ Overview
+    </a>
 
-      <section class="activity-card" aria-label="Activity review">
-        <p class="activity-label">Activity review</p>
-        <p class="activity-count" id="alert-count">1 unused plan</p>
-        <p class="activity-description">No recorded use for at least 7 days</p>
-      </section>
+    <h1>Unused alerts</h1>
 
-      <section class="review-section" aria-labelledby="review-title">
-        <h2 id="review-title">Ready to review</h2>
+    <section class="unused-summary">
 
-        <div id="spotify-alert">
-          <div class="spotify-heading">
-            <h3>Spotify</h3>
+      <div class="unused-summary-text">
+        <span>Activity review</span>
+        <strong id="unusedCount">1 unused plan</strong>
+        <p id="unusedDescription">
+          No recorded use for at least 7 days
+        </p>
+      </div>
 
-            <span class="spotify-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24"
-                   fill="none" stroke="white" stroke-width="2"
-                   stroke-linecap="round">
-                <path d="M3 8c6-2 12-1.5 18 1"/>
-                <path d="M4 12c5-1.6 10-1.2 15 1"/>
-                <path d="M5 16c4-1 8-.8 12 1"/>
-              </svg>
-            </span>
-          </div>
+      <div class="unused-circle"></div>
 
-          <p class="last-used">Last used 18 November</p>
-          <p class="annual-price">EGP 1,200 per year</p>
+    </section>
 
-          <button class="favourite-button" id="favourite-button" type="button">
-            Add to favourites
-          </button>
-        </div>
+    <h2 id="reviewTitle">Ready to review</h2>
 
-        <p id="empty-message" hidden>No unused plans to review.</p>
-      </section>
+    <section id="spotifyPlan">
 
-      <p class="alerts-feedback" id="alerts-feedback" role="status">
-        Favoriting a plan clears its unused alert.
+      <div class="unused-service">
+        <h3>Spotify</h3>
+
+        <span class="spotify-logo">
+          <svg viewBox="0 0 32 32">
+            <path
+              d="M4 10 Q16 5 28 12
+                 M6 16 Q16 12 26 18
+                 M8 22 Q16 19 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <p class="unused-details">
+        Last used 18 November
       </p>
-    </main>
 
-    <nav class="alerts-nav" aria-label="Main navigation">
-      <a class="overview-tab" href="overview.html">Overview</a>
+      <p class="unused-price">
+        EGP 1,200 per year
+      </p>
+
+      <button
+        type="button"
+        id="favouriteButton"
+        class="unused-favourite"
+        aria-pressed="false"
+      >
+        Add to favourites
+      </button>
+
+    </section>
+
+    <p id="unusedMessage" aria-live="polite">
+      Favoriting a plan clears its unused alert.
+    </p>
+
+    <nav class="unused-nav">
+      <a href="overview.html" class="active">Overview</a>
       <a href="calendar.html">Calendar</a>
       <a href="analytics.html">Analytics</a>
       <a href="budget.html">Budget</a>
     </nav>
+
   </div>
 </body>
 </html>
+//code by: adham akef 19006661//
