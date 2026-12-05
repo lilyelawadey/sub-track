@@ -1,140 +1,158 @@
-// Shared plans | Ahmed Mostafa | 19001415
+const totalBill = 200;
 
-const billInPiastres = 20000; // EGP 200
-const storageKey = "subtrack.sharedNetflixMembers";
-
-const initialMembers = [
-  { name: "Lily", status: "Paid" },
-  { name: "Dania", status: "Pending" },
-  { name: "Maryam", status: "Pending" }
+const defaultMembers = [
+  { name: "Lily", paid: true },
+  { name: "Dania", paid: false },
+  { name: "Maryam", paid: false }
 ];
 
-const colors = ["#ff315b", "#bc4966", "#ef79bb", "#d9a5ed"];
+let members = JSON.parse(
+  localStorage.getItem("subtrackSharedMembers")
+) || defaultMembers;
 
-const memberList = document.getElementById("member-list");
-const memberCount = document.getElementById("member-count");
-const addButton = document.getElementById("add-member");
-const form = document.getElementById("member-form");
-const nameInput = document.getElementById("member-name");
-const cancelButton = document.getElementById("cancel-member");
+const colors = [
+  "#ff2855",
+  "#bf4660",
+  "#ef75c1",
+  "#e8a3d0",
+  "#c5a4ed"
+];
 
-function loadAddedNames() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+const memberList = document.getElementById("memberList");
+const memberCount = document.getElementById("memberCount");
+const addButton = document.getElementById("addMember");
+const form = document.getElementById("memberForm");
+const nameInput = document.getElementById("memberName");
+const cancelButton = document.getElementById("cancelMember");
+const message = document.getElementById("sharedMessage");
 
-    if (Array.isArray(saved)) {
-      return saved.filter(name => typeof name === "string" && name.trim());
-    }
-  } catch {
-    // The page can still work for this visit if storage is unavailable.
-  }
-
-  return [];
+function saveMembers() {
+  localStorage.setItem(
+    "subtrackSharedMembers",
+    JSON.stringify(members)
+  );
 }
 
-const addedNames = loadAddedNames();
-
 function renderMembers() {
-  const members = [...initialMembers];
+  memberList.innerHTML = "";
 
-  for (const name of addedNames) {
-    members.push({ name: name, status: "Pending" });
+  memberCount.textContent =
+    members.length + " members · next payment 30 Nov";
+
+  if (members.length === 0) {
+    memberList.textContent = "No members added yet.";
+    return;
   }
 
-  memberList.replaceChildren();
-  memberCount.textContent = (members.length - 1) + " members";
+  const costPerMember = totalBill / members.length;
 
-  // Split in whole piastres so rounded shares add up to the full bill.
-  const equalShare = Math.floor(billInPiastres / members.length);
-  const extraPiastres = billInPiastres % members.length;
-
-  members.forEach(function (member, index) {
-    let share = 50;
-
-    if (addedNames.length > 0) {
-      const piastres = equalShare + (index < extraPiastres ? 1 : 0);
-      share = piastres / 100;
-    }
-
-    const row = document.createElement("li");
+  members.forEach((member, index) => {
+    const row = document.createElement("div");
     row.className = "shared-member";
 
-    const initial = document.createElement("span");
-    initial.className = "member-initial";
-    initial.textContent = member.name.charAt(0).toUpperCase();
-    initial.style.backgroundColor = colors[index % colors.length];
-    initial.setAttribute("aria-hidden", "true");
+    const avatar = document.createElement("span");
+    avatar.className = "shared-avatar";
+    avatar.textContent = member.name.charAt(0).toUpperCase();
+    avatar.style.background = colors[index % colors.length];
 
-    const info = document.createElement("div");
-    info.className = "member-info";
+    const details = document.createElement("div");
+    details.className = "shared-details";
 
     const name = document.createElement("strong");
     name.textContent = member.name;
 
-    const status = document.createElement("small");
-    status.textContent = member.status;
+    const status = document.createElement("button");
+    status.className = "shared-status";
+    status.textContent = member.paid ? "Paid" : "Pending";
+    status.title = "Click to change payment status";
 
-    const amount = document.createElement("span");
-    amount.className = "member-share";
-    amount.textContent = "EGP " + share.toLocaleString("en-GB", {
-      maximumFractionDigits: 2
+    status.addEventListener("click", function () {
+      member.paid = !member.paid;
+
+      saveMembers();
+      renderMembers();
+
+      message.textContent =
+        member.name + "'s payment status updated.";
     });
 
-    info.append(name, status);
-    row.append(initial, info, amount);
+    details.append(name, status);
+
+    const amount = document.createElement("span");
+    amount.className = "shared-amount";
+    amount.textContent = "EGP " + costPerMember.toFixed(2);
+
+    const remove = document.createElement("button");
+    remove.className = "shared-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove " + member.name);
+
+    remove.addEventListener("click", function () {
+      const confirmed = confirm(
+        "Remove " + member.name + " from this plan?"
+      );
+
+      if (confirmed) {
+        members.splice(index, 1);
+
+        saveMembers();
+        renderMembers();
+
+        message.textContent = member.name + " removed.";
+      }
+    });
+
+    row.append(avatar, details, amount, remove);
     memberList.appendChild(row);
   });
 }
 
-function closeForm() {
-  form.reset();
-  nameInput.setCustomValidity("");
-  form.hidden = true;
-  addButton.hidden = false;
-  addButton.focus();
-}
-
 addButton.addEventListener("click", function () {
-  addButton.hidden = true;
   form.hidden = false;
+  addButton.hidden = true;
+  message.textContent = "";
   nameInput.focus();
 });
 
-cancelButton.addEventListener("click", closeForm);
-
-nameInput.addEventListener("input", function () {
-  nameInput.setCustomValidity("");
+cancelButton.addEventListener("click", function () {
+  form.hidden = true;
+  addButton.hidden = false;
+  form.reset();
 });
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const newName = nameInput.value.trim();
-  const existingNames = initialMembers.map(member => member.name);
-  existingNames.push(...addedNames);
+  const name = nameInput.value.trim();
 
-  if (!newName) {
-    nameInput.setCustomValidity("Enter a member name.");
-  } else if (existingNames.some(name =>
-    name.toLowerCase() === newName.toLowerCase()
-  )) {
-    nameInput.setCustomValidity("This member is already on the plan.");
-  }
-
-  if (!nameInput.reportValidity()) {
+  if (!name) {
+    message.textContent = "Please enter a member name.";
     return;
   }
 
-  addedNames.push(newName);
+  const exists = members.some(
+    member => member.name.toLowerCase() === name.toLowerCase()
+  );
 
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(addedNames));
-  } catch {
-    // Keep the new member visible even if the browser cannot save it.
+  if (exists) {
+    message.textContent = "This member already exists.";
+    return;
   }
 
+  members.push({
+    name: name,
+    paid: false
+  });
+
+  saveMembers();
   renderMembers();
-  closeForm();
+
+  form.reset();
+  form.hidden = true;
+  addButton.hidden = false;
+
+  message.textContent = name + " added successfully!";
 });
 
 renderMembers();
+//code by; ahmed mostafa 19001415//
