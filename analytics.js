@@ -1,6 +1,3 @@
-// Spending analytics | Lily Elawadey | 19002991
-
-// These widths reproduce the bars drawn in the Figma screenshot.
 const figmaBars = [
   { name: "Netflix", width: 41.5, detail: "EGP 270 per month" },
   { name: "Spotify", width: 54.2, detail: "EGP 1,200 per year" },
@@ -103,3 +100,4 @@ fetch("https://open.er-api.com/v6/latest/USD")
         document.getElementById("convertedAmount").textContent =
             "Exchange rate unavailable";
     });
+//code bgy: lily elawadey 19002991//
