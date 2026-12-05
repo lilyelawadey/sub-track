@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Dania Elgamal, 19002446">
-  <title>New Subscription | SubTrack</title>
+  <title>Add Subscription | SubTrack</title>
   <link rel="stylesheet" href="style.css">
   <script src="subscription.js" defer></script>
 
@@ -14,169 +13,294 @@
       margin: 0;
       background: #f5f3f6;
       font-family: Arial, sans-serif;
+      color: #192e2c;
     }
 
-    .subscription-page {
-      max-width: 390px;
-      min-height: 100vh;
-      margin: auto;
-      padding: 24px;
+    .dania-page {
+      width: 100%;
+      max-width: 400px;
+      min-height: 850px;
+      margin: 0 auto;
+      padding: 55px 30px 40px;
       background: white;
-      border-radius: 24px;
       box-sizing: border-box;
     }
 
-    .subscription-page h1 {
-      font-size: 27px;
-      margin: 22px 0;
-    }
-
-    .subscription-page h2 {
-      font-size: 18px;
-      margin-top: 28px;
-    }
-
-    .subscription-form {
-      background: #f7f2fc;
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    .subscription-form label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin: 14px 0 7px;
-    }
-
-    .subscription-form input,
-    .subscription-form select {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ddd3e7;
-      border-radius: 10px;
-      background: white;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-
-    .subscription-submit {
-      width: 100%;
-      background: #5133a5;
-      color: white;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      margin-top: 20px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .subscription-page a {
-      text-decoration: none;
-      color: #5133a5;
-    }
-
-    .saved-subscription {
+    .dania-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f7f2fc;
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 10px;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #bbb;
+      font-size: 20px;
+      font-weight: bold;
     }
 
-    .saved-subscription p {
-      font-size: 12px;
-      color: #777;
-      margin: 6px 0;
+    .dania-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #5132a2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding-bottom: 5px;
+      box-sizing: border-box;
     }
 
-    .delete-subscription {
+    .dania-logo i {
+      width: 4px;
+      background: #d4f4a0;
+      border-radius: 4px;
+    }
+
+    .dania-logo i:nth-child(1) {
+      height: 8px;
+    }
+
+    .dania-logo i:nth-child(2) {
+      height: 13px;
+    }
+
+    .dania-logo i:nth-child(3) {
+      height: 18px;
+    }
+
+    .dania-back {
+      display: block;
+      margin-top: 14px;
+      color: #993923;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .dania-form {
+      margin-top: 35px;
+    }
+
+    .dania-field {
+      margin-bottom: 32px;
+    }
+
+    .dania-field label {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .dania-field input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      background: white;
+      padding: 0 13px;
+      font-size: 15px;
+      color: #111;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    .dania-field input:focus {
+      outline: 1px solid #993923;
+      border-color: #993923;
+    }
+
+    .dania-cycle-title {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .dania-cycle {
+      display: flex;
+      background: #ffdfce;
+      border: 1px solid #d4c5be;
+      border-radius: 9px;
+      padding: 6px;
+    }
+
+    .dania-cycle button {
+      flex: 1;
       border: none;
-      background: #eadce6;
-      color: #87466d;
-      padding: 9px;
-      border-radius: 8px;
+      background: transparent;
+      border-radius: 9px;
+      padding: 7px;
+      color: #625567;
+      font-size: 17px;
       cursor: pointer;
+    }
+
+    .dania-cycle button.active {
+      background: #993923;
+      color: white;
+    }
+
+    .dania-submit {
+      display: block;
+      width: 100%;
+      margin-top: 38px;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #993923;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .dania-submit:hover {
+      background: #812e1c;
     }
 
     #subscriptionMessage {
-      color: #5133a5;
+      color: #993923;
       font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+      margin-top: 12px;
+    }
+
+    .dania-saved {
+      margin-top: 20px;
+    }
+
+    .dania-saved:empty {
+      display: none;
+    }
+
+    .dania-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ead6cd;
+      border-radius: 9px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff7f2;
+    }
+
+    .dania-item p {
+      font-size: 12px;
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .dania-delete {
+      background: #993923;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .dania-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ddd;
+      padding-top: 16px;
+      margin-top: 45px;
+      gap: 3px;
+    }
+
+    .dania-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      color: #60576c;
+      padding: 15px 10px;
+      border-radius: 12px;
+    }
+
+    .dania-nav a.active {
+      background: #e5d7fa;
     }
   </style>
 </head>
 
 <body>
-  <div class="subscription-page">
+  <div class="dania-page">
 
-    <header class="brand">
-      <span class="logo"><i></i><i></i><i></i></span>
+    <header class="dania-header">
+      <span class="dania-logo">
+        <i></i><i></i><i></i>
+      </span>
       <span>SubTrack</span>
     </header>
 
-    <a href="overview.html">‹ Overview</a>
+    <a href="overview.html" class="dania-back">
+      ‹ Overview
+    </a>
 
-    <h1>New Subscription</h1>
+    <form id="subscriptionForm" class="dania-form">
 
-    <form id="subscriptionForm" class="subscription-form">
+      <div class="dania-field">
+        <label for="subscriptionName">Service name</label>
+        <input
+          type="text"
+          id="subscriptionName"
+          placeholder="Netflix"
+          required
+        >
+      </div>
 
-      <label for="subscriptionName">Subscription name</label>
-      <input
-        type="text"
-        id="subscriptionName"
-        placeholder="e.g. Netflix"
-        required
-      >
+      <div class="dania-field">
+        <label for="subscriptionPrice">Price (EGP)</label>
+        <input
+          type="number"
+          id="subscriptionPrice"
+          placeholder="200"
+          min="0.01"
+          step="0.01"
+          required
+        >
+      </div>
 
-      <label for="subscriptionPrice">Price (EGP)</label>
-      <input
-        type="number"
-        id="subscriptionPrice"
-        placeholder="0.00"
-        min="0.01"
-        step="0.01"
-        required
-      >
+      <div class="dania-field">
+        <label for="renewalDate">Next billing date</label>
+        <input type="date" id="renewalDate" required>
+      </div>
 
-      <label for="subscriptionCategory">Category</label>
-      <select id="subscriptionCategory" required>
-        <option value="">Select category</option>
-        <option value="Entertainment">Entertainment</option>
-        <option value="Music">Music</option>
-        <option value="Education">Education</option>
-        <option value="Productivity">Productivity</option>
-        <option value="Other">Other</option>
-      </select>
+      <div class="dania-cycle-title">Billing cycle</div>
 
-      <label for="billingCycle">Billing cycle</label>
-      <select id="billingCycle">
-        <option value="Monthly">Monthly</option>
-        <option value="Yearly">Yearly</option>
-        <option value="Weekly">Weekly</option>
-      </select>
+      <div class="dania-cycle">
+        <button
+          type="button"
+          class="cycle-button active"
+          data-cycle="Monthly"
+          aria-pressed="true"
+        >
+          Monthly
+        </button>
 
-      <label for="renewalDate">Next renewal date</label>
-      <input type="date" id="renewalDate" required>
+        <button
+          type="button"
+          class="cycle-button"
+          data-cycle="Yearly"
+          aria-pressed="false"
+        >
+          Yearly
+        </button>
+      </div>
 
-      <button type="submit" class="subscription-submit">
-        Add Subscription
+      <button type="submit" class="dania-submit">
+        Add subscription
       </button>
 
       <p id="subscriptionMessage" aria-live="polite"></p>
 
     </form>
 
-    <h2>My Subscriptions</h2>
+    <div id="subscriptionList" class="dania-saved"></div>
 
-    <div id="subscriptionList"></div>
-
-    <nav class="tabs">
-      <a href="overview.html">Overview</a>
+    <nav class="dania-nav">
+      <a href="overview.html" class="active">Overview</a>
       <a href="calendar.html">Calendar</a>
       <a href="analytics.html">Analytics</a>
       <a href="budget.html">Budget</a>
@@ -185,3 +309,4 @@
   </div>
 </body>
 </html>
+
