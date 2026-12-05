@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,144 +10,333 @@
 
   <style>
     body {
-      background: #f5f3f6;
       margin: 0;
+      background: #f5f3f6;
       font-family: Arial, sans-serif;
+      color: #192e2c;
     }
 
-    .reminder-page {
-      max-width: 390px;
-      min-height: 100vh;
-      margin: auto;
-      padding: 24px;
+    .maryam-page {
+      width: 100%;
+      max-width: 400px;
+      min-height: 850px;
+      margin: 0 auto;
+      padding: 55px 25px 40px;
       background: white;
-      border-radius: 24px;
       box-sizing: border-box;
     }
 
-    .reminder-page h1 {
-      font-size: 27px;
-      margin: 20px 0;
-    }
-
-    .reminder-page h2 {
-      font-size: 17px;
-      margin: 24px 0 14px;
-    }
-
-    .reminder-card {
-      background: #faf2f7;
-      padding: 18px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-    }
-
-    .reminder-row {
+    .maryam-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .reminder-card p {
-      color: #777;
-      font-size: 13px;
-    }
-
-    .reminder-days {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .reminder-days button {
-      flex: 1;
-      padding: 12px 5px;
-      border: none;
-      border-radius: 10px;
-      background: #eadce6;
-      color: #82466b;
-      cursor: pointer;
+      gap: 16px;
+      font-size: 20px;
       font-weight: bold;
+      border-bottom: 1px solid #bbb;
+      padding-bottom: 20px;
     }
 
-    .reminder-days button.active {
-      background: #87466d;
-      color: white;
+    .maryam-logo {
+      width: 32px;
+      height: 32px;
+      background: #5132a2;
+      border-radius: 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding-bottom: 5px;
+      box-sizing: border-box;
     }
 
-    .reminder-days button:disabled {
-      opacity: 0.45;
-      cursor: default;
+    .maryam-logo i {
+      width: 4px;
+      background: #d4f4a0;
+      border-radius: 4px;
     }
 
-    .reminder-toggle {
-      width: 48px;
-      height: 27px;
-      border: none;
-      border-radius: 20px;
-      background: #ccc;
-      cursor: pointer;
-      position: relative;
+    .maryam-logo i:nth-child(1) {
+      height: 8px;
     }
 
-    .reminder-toggle::after {
-      content: "";
-      position: absolute;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: white;
-      top: 4px;
-      left: 4px;
-      transition: 0.2s;
+    .maryam-logo i:nth-child(2) {
+      height: 13px;
     }
 
-    .reminder-toggle.active {
-      background: #87466d;
+    .maryam-logo i:nth-child(3) {
+      height: 18px;
     }
 
-    .reminder-toggle.active::after {
-      left: 25px;
-    }
-
-    .reminder-page a {
-      color: #87466d;
+    .maryam-back {
+      display: block;
+      margin-top: 12px;
+      color: #8d4065;
+      font-weight: bold;
+      font-size: 14px;
       text-decoration: none;
     }
 
-    #reminderMessage {
-      color: #87466d;
+    .maryam-page h1 {
+      font-size: 29px;
+      margin: 15px 0;
+      line-height: 1.2;
+    }
+
+    .maryam-page h2 {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+
+    .maryam-main {
+      padding: 8px 15px;
+    }
+
+    .maryam-main h3 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .maryam-main p {
+      color: #716979;
+      font-size: 14px;
+      margin: 9px 0 20px;
+    }
+
+    .maryam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .maryam-toggle {
+      width: 45px;
+      height: 25px;
+      border-radius: 20px;
+      border: none;
+      background: #ccc;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .maryam-toggle::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      position: absolute;
+      left: 3px;
+      top: 2.5px;
+      transition: 0.2s;
+    }
+
+    .maryam-toggle.active {
+      background: #8d4065;
+    }
+
+    .maryam-toggle.active::after {
+      left: 22px;
+    }
+
+    .maryam-days {
+      display: flex;
+      gap: 15px;
+      margin-top: 14px;
+    }
+
+    .maryam-days button {
+      flex: 1;
+      border: none;
+      border-radius: 9px;
+      background: #8d4065;
+      color: white;
       font-size: 13px;
-      min-height: 20px;
+      font-weight: bold;
+      padding: 13px 4px;
+      cursor: pointer;
+    }
+
+    .maryam-days button.active {
+      background: #dc79aa;
+    }
+
+    .maryam-days button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .maryam-subscriptions {
+      margin-top: 48px;
+    }
+
+    .maryam-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 8px;
+      margin-bottom: 12px;
+    }
+
+    .maryam-service-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .spotify-icon {
+      background: #1ed760;
+    }
+
+    .icloud-icon {
+      background: #32afe1;
+    }
+
+    .other-icon {
+      background: #8d4065;
+    }
+
+    .maryam-details {
+      flex: 1;
+    }
+
+    .maryam-details strong {
+      font-size: 15px;
+    }
+
+    .maryam-details p {
+      font-size: 12px;
+      color: #716979;
+      margin: 6px 0;
+    }
+
+    .maryam-status {
+      border: none;
+      background: transparent;
+      color: #8d4065;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .maryam-calendar {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #8d4065;
+      color: white;
+      border-radius: 14px;
+      padding: 17px 10px;
+      margin-top: 30px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #reminderMessage {
+      min-height: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #8d4065;
+    }
+
+    .maryam-nav {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ddd;
+      padding-top: 16px;
+      margin-top: 30px;
+      gap: 3px;
+    }
+
+    .maryam-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      color: #60576c;
+      padding: 15px 10px;
+      border-radius: 12px;
+    }
+
+    .maryam-nav a.active {
+      background: #e5d7fa;
     }
   </style>
 </head>
 
 <body>
-  <div class="reminder-page">
+  <div class="maryam-page">
 
-    <header class="brand">
-      <span class="logo"><i></i><i></i><i></i></span>
+    <header class="maryam-header">
+      <span class="maryam-logo">
+        <i></i><i></i><i></i>
+      </span>
       <span>SubTrack</span>
     </header>
 
-    <a href="overview.html">‹ Overview</a>
+    <a href="overview.html" class="maryam-back">
+      ‹ Overview
+    </a>
 
-    <h1>Payment Reminders</h1>
+    <h1>Payment reminders</h1>
 
     <h2>Upcoming reminders</h2>
 
-    <div id="upcomingReminders"></div>
+    <section class="maryam-main">
 
-    <h2>Subscriptions</h2>
+      <div class="maryam-row">
+        <h3>Netflix</h3>
 
-    <div id="reminderList"></div>
+        <button
+          type="button"
+          id="netflixToggle"
+          class="maryam-toggle active"
+          aria-label="Toggle Netflix reminder"
+          aria-pressed="true"
+        ></button>
+      </div>
+
+      <p>EGP 200 due 30 Nov</p>
+
+      <strong style="font-size: 14px;">
+        Notify me before renewal
+      </strong>
+
+      <div class="maryam-days">
+        <button type="button" data-days="1">
+          1 day
+        </button>
+
+        <button type="button" data-days="3" class="active">
+          3 days
+        </button>
+
+        <button type="button" data-days="7">
+          7 days
+        </button>
+      </div>
+
+    </section>
+
+    <section class="maryam-subscriptions">
+      <h2>Subscriptions</h2>
+      <div id="reminderList"></div>
+    </section>
+
+    <a href="calendar.html" class="maryam-calendar">
+      View payment calendar
+    </a>
 
     <p id="reminderMessage" aria-live="polite"></p>
 
-    <nav class="tabs">
-      <a href="overview.html">Overview</a>
+    <nav class="maryam-nav">
+      <a href="overview.html" class="active">Overview</a>
       <a href="calendar.html">Calendar</a>
       <a href="analytics.html">Analytics</a>
       <a href="budget.html">Budget</a>
@@ -157,4 +345,5 @@
   </div>
 </body>
 </html>
+
 
