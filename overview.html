@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Lily Elawadey, 19002991">
+  <title>Overview | SubTrack</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="overview.js" defer></script>
+</head>
+
+<body>
+  <div class="screen overview">
+    <header class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>SubTrack</span>
+    </header>
+
+    <main>
+      <h1>Overview</h1>
+
+      <section class="summary" aria-label="spending">
+        <span class="summary-label">Monthly spending</span>
+        <strong class="summary-total" id="total">EGP 350</strong>
+        <span class="summary-note" id="count">3 active subscriptions</span>
+      </section>
+
+      <h2>Manage subscriptions</h2>
+
+      <div class="tiles">
+        <a class="tile add" href="subscription.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v16 M4 12h16"/>
+          </svg>
+          <span>Add subscription</span>
+        </a>
+
+        <a class="tile reminders" href="reminders.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5z M10 21h4"/>
+          </svg>
+          <span>Payment reminders</span>
+        </a>
+
+        <a class="tile spending" href="spending.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18v14H3z M21 10h-7v4h7"/>
+          </svg>
+          <span>Monthly spending</span>
+        </a>
+
+        <a class="tile calendar" href="calendar.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18v15H3z M3 10h18 M7 2v6 M17 2v6"/>
+          </svg>
+          <span>Payment calendar</span>
+        </a>
+
+        <a class="tile analytics" href="analytics.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 21v-7 M11 21V9 M18 21V3"/>
+          </svg>
+          <span>Spending analytics</span>
+        </a>
+
+        <a class="tile alerts" href="unused.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 2 20h20z M12 9v4 M12 16v1"/>
+          </svg>
+          <span>Unused alerts</span>
+        </a>
+
+        <a class="tile shared" href="shared.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8" cy="8" r="3"/>
+            <path d="M2 20v-2a6 6 0 0 1 12 0v2 M16 5a3 3 0 0 1 0 6 M17 14a5 5 0 0 1 5 5"/>
+          </svg>
+          <span>Shared plans</span>
+        </a>
+
+        <a class="tile budget" href="budget.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h18v14H3z M3 7l14-5v5 M21 12h-6v4h6"/>
+          </svg>
+          <span>Monthly budget</span>
+        </a>
+      </div>
+    </main>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <a href="overview.html" aria-current="page">Overview</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="budget.html">Budget</a>
+    </nav>
+  </div>
+</body>
+</html>
