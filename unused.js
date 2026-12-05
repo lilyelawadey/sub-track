@@ -1,50 +1,72 @@
-// Unused alerts | Adham Akef | 19006661
 
-const favouriteKey = "subtrack.favourites.spotify";
-const inactivityLimit = 7;
+let isFavourite =
+  localStorage.getItem("subtrackSpotifyFavourite") === "true";
 
-// Use the project's November demo dates so the Figma example is repeatable.
-const reviewDate = Date.UTC(2026, 10, 30);
-const lastUsedDate = Date.UTC(2026, 10, 18);
-const millisecondsPerDay = 24 * 60 * 60 * 1000;
-const daysSinceUse = Math.floor((reviewDate - lastUsedDate) / millisecondsPerDay);
+const favouriteButton =
+  document.getElementById("favouriteButton");
 
-const alertCount = document.getElementById("alert-count");
-const spotifyAlert = document.getElementById("spotify-alert");
-const emptyMessage = document.getElementById("empty-message");
-const favouriteButton = document.getElementById("favourite-button");
-const feedback = document.getElementById("alerts-feedback");
+const unusedCount =
+  document.getElementById("unusedCount");
 
-let isFavourite = false;
+const unusedDescription =
+  document.getElementById("unusedDescription");
 
-try {
-  isFavourite = localStorage.getItem(favouriteKey) === "true";
-} catch {
-  // The button still works for this visit if browser storage is unavailable.
-}
+const reviewTitle =
+  document.getElementById("reviewTitle");
 
-function updateAlerts() {
-  const showSpotifyAlert = daysSinceUse >= inactivityLimit && !isFavourite;
+const message =
+  document.getElementById("unusedMessage");
 
-  spotifyAlert.hidden = !showSpotifyAlert;
-  emptyMessage.hidden = showSpotifyAlert;
-  alertCount.textContent = showSpotifyAlert ? "1 unused plan" : "0 unused plans";
-
+function renderUnusedAlerts() {
   if (isFavourite) {
-    feedback.textContent = "Spotify is in your favourites. Its unused alert is cleared.";
+    unusedCount.textContent = "0 unused plans";
+
+    unusedDescription.textContent =
+      "All unused alerts have been reviewed";
+
+    reviewTitle.textContent = "Favourites";
+
+    favouriteButton.textContent =
+      "Remove from favourites";
+
+    favouriteButton.classList.add("selected");
+
+    message.textContent =
+      "Spotify is in your favourites. Its unused alert has been cleared.";
+
+  } else {
+    unusedCount.textContent = "1 unused plan";
+
+    unusedDescription.textContent =
+      "No recorded use for at least 7 days";
+
+    reviewTitle.textContent = "Ready to review";
+
+    favouriteButton.textContent =
+      "Add to favourites";
+
+    favouriteButton.classList.remove("selected");
+
+    message.textContent =
+      "Favoriting a plan clears its unused alert.";
   }
+
+  favouriteButton.setAttribute(
+    "aria-pressed",
+    String(isFavourite)
+  );
 }
 
 favouriteButton.addEventListener("click", function () {
-  isFavourite = true;
+  isFavourite = !isFavourite;
 
-  try {
-    localStorage.setItem(favouriteKey, "true");
-  } catch {
-    // Keep the updated state on the current page.
-  }
+  localStorage.setItem(
+    "subtrackSpotifyFavourite",
+    String(isFavourite)
+  );
 
-  updateAlerts();
+  renderUnusedAlerts();
 });
 
-updateAlerts();
+renderUnusedAlerts();
+//code by: adham akef 19006661//
