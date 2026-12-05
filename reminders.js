@@ -1,5 +1,3 @@
-
-
 const defaults = [
   {
     name: "Netflix",
@@ -210,3 +208,4 @@ function renderSubscriptions() {
 saveReminders();
 renderNetflix();
 renderSubscriptions();
+//code by: maryam assem//
