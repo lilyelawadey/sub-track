@@ -1,67 +1,117 @@
 
-const form = document.getElementById("subscription-form");
+const form = document.getElementById("subscriptionForm");
+const list = document.getElementById("subscriptionList");
+const message = document.getElementById("subscriptionMessage");
 
-// Save subscription through the API
-form.addEventListener("submit", async function (event) {
-    event.preventDefault();
+let subscriptions = JSON.parse(
+  localStorage.getItem("subtrackSubscriptions")
+) || [];
 
-    // Get the form values
-    const serviceName = document
-        .getElementById("service-name").value.trim();
+function saveSubscriptions() {
+  localStorage.setItem(
+    "subtrackSubscriptions",
+    JSON.stringify(subscriptions)
+  );
+}
 
-    const price = Number(
-        document.getElementById("price").value
-    );
+function renderSubscriptions() {
+  list.innerHTML = "";
 
-    const billingDate = document
-        .getElementById("billing-date").value;
+  if (subscriptions.length === 0) {
+    list.textContent = "No new subscriptions added yet.";
+    return;
+  }
 
-    const selectedCycle = document.querySelector(
-        'input[name="billing-cycle"]:checked'
-    );
+  subscriptions.forEach((subscription, index) => {
+    const card = document.createElement("div");
+    card.className = "saved-subscription";
 
-    // Validate the form
-    if (
-        !serviceName ||
-        !Number.isFinite(price) ||
-        price <= 0 ||
-        !billingDate ||
-        !selectedCycle
-    ) {
-        alert("Please complete all fields correctly.");
-        return;
-    }
+    const details = document.createElement("div");
 
-    // Prepare subscription data
-    const subscription = {
-        serviceName: serviceName,
-        price: price,
-        billingCycle: selectedCycle.value,
-        billingDate: billingDate
-    };
+    const name = document.createElement("strong");
+    name.textContent = subscription.name;
 
-    try {
-        // Send data to the backend API
-        const response = await fetch("/api/subscriptions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(subscription)
-        });
+    const price = document.createElement("p");
+    price.textContent =
+      "EGP " + subscription.price.toFixed(2) +
+      " · " + subscription.cycle;
 
-        const result = await response.json();
+    const category = document.createElement("p");
+    category.textContent = subscription.category;
 
-        if (!response.ok) {
-            throw new Error(result.message || "Could not save subscription.");
-        }
+    const date = document.createElement("p");
+    date.textContent = "Next renewal: " + subscription.date;
 
-        alert("Subscription added successfully!");
+    details.append(name, price, category, date);
 
-        form.reset();
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-subscription";
+    deleteButton.textContent = "Delete";
 
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Could not save subscription. Please check that the API server is running.");
-    }
+    deleteButton.addEventListener("click", function () {
+      const removed = subscriptions[index];
+
+      subscriptions.splice(index, 1);
+      saveSubscriptions();
+
+      let reminders = JSON.parse(
+        localStorage.getItem("subtrackReminders")
+      );
+
+      if (reminders) {
+        reminders = reminders.filter(
+          item => item.name !== removed.name
+        );
+
+        localStorage.setItem(
+          "subtrackReminders",
+          JSON.stringify(reminders)
+        );
+      }
+
+      renderSubscriptions();
+      message.textContent = "Subscription deleted.";
+    });
+
+    card.append(details, deleteButton);
+    list.appendChild(card);
+  });
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const subscription = {
+    name: document.getElementById("subscriptionName").value.trim(),
+    price: Number(document.getElementById("subscriptionPrice").value),
+    category: document.getElementById("subscriptionCategory").value,
+    cycle: document.getElementById("billingCycle").value,
+    date: document.getElementById("renewalDate").value
+  };
+
+  if (!subscription.name || subscription.price <= 0) {
+    message.textContent = "Please enter valid subscription details.";
+    return;
+  }
+
+  const exists = subscriptions.some(
+    item => item.name.toLowerCase() === subscription.name.toLowerCase()
+  );
+
+  if (exists) {
+    message.textContent = "This subscription already exists.";
+    return;
+  }
+
+  subscriptions.push(subscription);
+
+  saveSubscriptions();
+  renderSubscriptions();
+
+  form.reset();
+
+  message.textContent = "Subscription added successfully!";
 });
+
+renderSubscriptions();
+
