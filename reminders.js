@@ -1,9 +1,10 @@
 
-const defaultReminders = [
+
+const defaults = [
   {
     name: "Netflix",
     price: 200,
-    date: "2026-12-30",
+    date: "2026-11-30",
     enabled: true,
     days: 3
   },
@@ -17,7 +18,7 @@ const defaultReminders = [
   {
     name: "iCloud",
     price: 50,
-    date: "2026-12-20",
+    date: "2026-12-03",
     enabled: true,
     days: 1
   }
@@ -25,15 +26,22 @@ const defaultReminders = [
 
 let reminders = JSON.parse(
   localStorage.getItem("subtrackReminders")
-) || defaultReminders;
+) || defaults;
 
-const addedSubscriptions = JSON.parse(
+defaults.forEach(defaultItem => {
+  if (!reminders.some(item => item.name === defaultItem.name)) {
+    reminders.push(defaultItem);
+  }
+});
+
+const subscriptions = JSON.parse(
   localStorage.getItem("subtrackSubscriptions")
 ) || [];
 
-addedSubscriptions.forEach(subscription => {
+subscriptions.forEach(subscription => {
   const exists = reminders.some(
-    item => item.name === subscription.name
+    item => item.name.toLowerCase() ===
+      subscription.name.toLowerCase()
   );
 
   if (!exists) {
@@ -46,6 +54,15 @@ addedSubscriptions.forEach(subscription => {
     });
   }
 });
+
+const netflix = reminders.find(
+  item => item.name === "Netflix"
+);
+
+const toggle = document.getElementById("netflixToggle");
+const dayButtons = document.querySelectorAll(".maryam-days button");
+const list = document.getElementById("reminderList");
+const message = document.getElementById("reminderMessage");
 
 function saveReminders() {
   localStorage.setItem(
@@ -62,117 +79,134 @@ function formatDate(date) {
     });
 }
 
-function createReminderCard(item, index) {
-  const card = document.createElement("div");
-  card.className = "reminder-card";
+function reminderDate(item) {
+  const date = new Date(item.date + "T00:00:00");
 
-  const row = document.createElement("div");
-  row.className = "reminder-row";
+  date.setDate(date.getDate() - item.days);
 
-  const details = document.createElement("div");
-
-  const name = document.createElement("strong");
-  name.textContent = item.name;
-
-  const payment = document.createElement("p");
-  payment.textContent =
-    "EGP " + item.price + " due " + formatDate(item.date);
-
-  details.append(name, payment);
-
-  const toggle = document.createElement("button");
-  toggle.className =
-    "reminder-toggle" + (item.enabled ? " active" : "");
-
-  toggle.setAttribute("aria-label", "Toggle " + item.name);
-  toggle.setAttribute("aria-pressed", String(item.enabled));
-
-  toggle.addEventListener("click", function () {
-    reminders[index].enabled = !reminders[index].enabled;
-    saveReminders();
-    renderReminders();
-
-    document.getElementById("reminderMessage").textContent =
-      item.name + " reminder " +
-      (item.enabled ? "enabled" : "disabled");
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short"
   });
+}
 
-  row.append(details, toggle);
-  card.appendChild(row);
+function renderNetflix() {
+  toggle.classList.toggle("active", netflix.enabled);
 
-  const label = document.createElement("strong");
-  label.textContent = "Notify me before renewal";
-  label.style.fontSize = "13px";
-  card.appendChild(label);
+  toggle.setAttribute(
+    "aria-pressed",
+    String(netflix.enabled)
+  );
 
-  const daysContainer = document.createElement("div");
-  daysContainer.className = "reminder-days";
+  dayButtons.forEach(button => {
+    const selected =
+      Number(button.dataset.days) === netflix.days;
 
-  [1, 3, 7].forEach(day => {
-    const button = document.createElement("button");
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = !netflix.enabled;
+  });
+}
 
-    button.textContent = day + (day === 1 ? " day" : " days");
+toggle.addEventListener("click", function () {
+  netflix.enabled = !netflix.enabled;
 
-    if (item.days === day) {
-      button.classList.add("active");
+  saveReminders();
+  renderNetflix();
+
+  message.textContent = netflix.enabled
+    ? "Netflix reminder enabled."
+    : "Netflix reminder disabled.";
+});
+
+dayButtons.forEach(button => {
+  button.addEventListener("click", function () {
+    netflix.days = Number(button.dataset.days);
+
+    saveReminders();
+    renderNetflix();
+
+    message.textContent =
+      "Netflix reminder set for " +
+      reminderDate(netflix) + ".";
+  });
+});
+
+function renderSubscriptions() {
+  list.innerHTML = "";
+
+  reminders.forEach(item => {
+    if (item.name === "Netflix") {
+      return;
     }
 
-    button.disabled = !item.enabled;
+    const row = document.createElement("div");
+    row.className = "maryam-sub-row";
 
-    button.addEventListener("click", function () {
-      reminders[index].days = day;
+    const icon = document.createElement("span");
+    icon.className = "maryam-service-icon";
+
+    if (item.name === "Spotify") {
+      icon.classList.add("spotify-icon");
+      icon.textContent = "≋";
+    } else if (item.name === "iCloud") {
+      icon.classList.add("icloud-icon");
+      icon.textContent = "☁";
+    } else {
+      icon.classList.add("other-icon");
+      icon.textContent = item.name.charAt(0);
+    }
+
+    const details = document.createElement("div");
+    details.className = "maryam-details";
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const description = document.createElement("p");
+
+    description.textContent = item.enabled
+      ? "Reminder · " + reminderDate(item)
+      : "Next payment · " + formatDate(item.date);
+
+    details.append(name, description);
+
+    const status = document.createElement("button");
+    status.className = "maryam-status";
+
+    status.textContent = item.enabled
+      ? item.days + (item.days === 1 ? " day" : " days")
+      : "Off";
+
+    status.setAttribute(
+      "aria-label",
+      "Change " + item.name + " reminder"
+    );
+
+    status.addEventListener("click", function () {
+      if (!item.enabled) {
+        item.enabled = true;
+        item.days = 1;
+      } else if (item.days === 1) {
+        item.days = 3;
+      } else if (item.days === 3) {
+        item.days = 7;
+      } else {
+        item.enabled = false;
+      }
+
       saveReminders();
-      renderReminders();
+      renderSubscriptions();
 
-      document.getElementById("reminderMessage").textContent =
+      message.textContent =
         item.name + " reminder updated.";
     });
 
-    daysContainer.appendChild(button);
+    row.append(icon, details, status);
+    list.appendChild(row);
   });
-
-  card.appendChild(daysContainer);
-
-  return card;
-}
-
-function renderReminders() {
-  const upcoming = document.getElementById("upcomingReminders");
-  const list = document.getElementById("reminderList");
-
-  upcoming.innerHTML = "";
-  list.innerHTML = "";
-
-  let enabledCount = 0;
-
-  reminders.forEach((item, index) => {
-    list.appendChild(createReminderCard(item, index));
-
-    if (item.enabled) {
-      enabledCount++;
-
-      const summary = document.createElement("div");
-      summary.className = "reminder-card";
-
-      const title = document.createElement("strong");
-      title.textContent = item.name;
-
-      const date = new Date(item.date + "T00:00:00");
-      date.setDate(date.getDate() - item.days);
-
-      const message = document.createElement("p");
-      message.textContent =
-        "Reminder on " + date.toLocaleDateString("en-GB");
-
-      summary.append(title, message);
-      upcoming.appendChild(summary);
-    }
-  });
-
-  if (enabledCount === 0) {
-    upcoming.textContent = "No active reminders.";
-  }
 }
 
 saveReminders();
-renderReminders();
+renderNetflix();
+renderSubscriptions();
