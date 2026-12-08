@@ -87,7 +87,7 @@ fetch("https://open.er-api.com/v6/latest/USD")
     .then(response => response.json())
     .then(data => {
         let rate = data.rates.EGP;
-        let total = 350;
+        const total = subscriptions === null ? 350 : monthlyTotal;
         let converted = total / rate;
 
         document.getElementById("convertedAmount").textContent =
